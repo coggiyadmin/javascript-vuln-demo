@@ -1,8 +1,8 @@
-// flask import Flask, request
-import sqlite3
-app = Flask(__name__)
-@app.route("/x")
-def h():
-    from html import escape
-    n = escape(request.args.get("n", ""))  # wrong context for SQL
-    sqlite3.connect(":memory:").execute("SELECT * FROM u WHERE n='" + n + "'")  # SK-06 TP
+const express = require('express');
+const app = express();
+const shellQuote = (s) => "'" + s.replace(/'/g, "'\\''") + "'";
+app.get('/x', (req, res) => {
+  const n = shellQuote(String(req.query.n ?? ''));  // wrong context for HTML
+  res.send('<p>' + n + '</p>');  // SK-06 TP (CWE-79)
+});
+module.exports = app;

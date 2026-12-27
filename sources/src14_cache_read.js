@@ -1,5 +1,7 @@
 const { execSync } = require('child_process');
-async function handle(client, key) {
+const { createClient } = require('redis');
+const client = createClient();
+async function handle(key) {
   const v = await client.get(key); // SOURCE cache read (second-order)
   execSync('echo ' + v); // SINK
 }
